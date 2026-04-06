@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Serokell</title>
+  <style>
+    @font-face {
+      font-family: 'kenyan-coffee';
+      src: url('./fonts/kenyan-coffee.woff2') format('woff2'),
+           url('./fonts/kenyan-coffee.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+  <style>
+    /* ========== Reset & Base ========== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #1C1D24;
+      --dark-gray: #424354;
+      --medium-gray: #6B6D7B;
+      --light-gray: #E8E8EC;
+      --bg: #FFFFFF;
+      --red: #E52E04;
+      --font: ProximaNova, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-heading: 'kenyan-coffee', ProximaNova, sans-serif;
+      --max-width: 1104px;
+      --side-padding: 2.4rem;
+    }
+
+    html { font-size: 16px; }
+    body {
+      font-family: var(--font);
+      color: var(--black);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ========== Header / Nav ========== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--side-padding);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.25rem;
+      font-weight: normal;
+      font-family: var(--font-heading);
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .logo span { color: var(--red); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .nav-links a {
+      color: var(--dark-gray);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--black); }
+    .nav-links a.active {
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 2px;
+    }
+    .nav-contact {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--red);
+      transition: opacity 0.2s;
+    }
+    .nav-contact:hover { opacity: 0.8; }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      position: relative;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--black);
+      position: absolute;
+      left: 2px;
+      transition: 0.3s;
+    }
+    .menu-toggle span:nth-child(1) { top: 6px; }
+    .menu-toggle span:nth-child(2) { top: 11px; }
+    .menu-toggle span:nth-child(3) { top: 16px; }
+
+    /* ========== Projects page wrapper ========== */
+    .projects-page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--side-padding);
+    }
+
+    /* ========== Page Header ========== */
+    .projects-header {
+      padding: 4rem 0 2rem;
+    }
+    .projects-header h1 {
+      font-family: var(--font-heading);
+      font-size: 2.5rem;
+      font-weight: normal;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.75rem;
+      color: var(--black);
+    }
+    .projects-header p {
+      font-size: 1.125rem;
+      color: var(--dark-gray);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+
+    /* ========== Filters ========== */
+    .projects-filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding: 1.5rem 0 0;
+    }
+    .projects-filters__btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px;
+      border: 1px solid var(--light-gray);
+      background: var(--bg);
+      font-family: var(--font);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--medium-gray);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .projects-filters__btn:hover {
+      border-color: var(--dark-gray);
+      color: var(--black);
+    }
+    .projects-filters__btn--active {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+    .projects-filters__count {
+      font-size: 0.75rem;
+      color: var(--medium-gray);
+      margin-left: 0.25rem;
+    }
+    .projects-filters__btn--active .projects-filters__count {
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ========== Featured Projects ========== */
+    .projects-featured {
+      padding: 2.5rem 0 0;
+    }
+    .projects-featured__label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--medium-gray);
+      margin-bottom: 1rem;
+    }
+    .projects-featured__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .projects-featured__card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      color: #fff;
+    }
+    .projects-featured__card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%);
+      transition: filter 0.4s ease;
+    }
+    .projects-featured__card:hover .projects-featured__card-bg {
+      filter: grayscale(0%);
+    }
+    .projects-featured__card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.15) 100%);
+      transition: background 0.4s ease;
+    }
+    .projects-featured__card:hover .projects-featured__card-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.05) 100%);
+    }
+    .projects-featured__card-content {
+      position: relative;
+      z-index: 2;
+      padding: 1.75rem;
+    }
+    .projects-featured__tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fff;
+      background: var(--red);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.75rem;
+    }
+    .projects-featured__card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.75rem; /* 28px */
+      font-weight: normal;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.4rem;
+    }
+    .projects-featured__desc {
+      font-size: 1rem; /* 16px */
+      color: rgba(255,255,255,0.85);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+    .projects-featured__tech-tags {
+      display: flex;
+      gap: 0.375rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .projects-featured__tech-tag {
+      font-size: 0.875rem; /* 14px */
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.15);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+    }
+    .projects-featured__metric {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    .projects-featured__metric-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: -0.02em;
+    }
+    .projects-featured__metric-label {
+      font-size: 0.8125rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ========== All Projects Grid ========== */
+    .projects-all {
+      padding: 3rem 0 4rem;
+    }
+    .projects-all__label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--medium-gray);
+      margin-bottom: 1rem;
+    }
+    .projects-all__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    /* ---- Project Card ---- */
+    .projects-grid__card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      color: #fff;
+    }
+    .projects-grid__card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(100%);
+      transition: filter 0.4s ease;
+    }
+    .projects-grid__card:hover .projects-grid__card-bg {
+      filter: grayscale(0%);
+    }
+    .projects-grid__card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.12) 100%);
+      transition: background 0.4s ease;
+    }
+    .projects-grid__card:hover .projects-grid__card-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 55%, rgba(0,0,0,0.05) 100%);
+    }
+    .projects-grid__card-content {
+      position: relative;
+      z-index: 2;
+      padding: 1.5rem;
+    }
+    .projects-grid__card-title-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+    }
+    .projects-grid__card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.75rem; /* 28px */
+      font-weight: normal;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .projects-grid__category-tag {
+      display: inline-block;
+      font-size: 0.875rem; /* 14px */
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.15);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .projects-grid__desc {
+      font-size: 1rem; /* 16px */
+      color: rgba(255,255,255,0.8);
+      line-height: 1.5;
+      margin-bottom: 0.875rem;
+    }
+    .projects-grid__card-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem; /* 16px */
+      font-weight: 700;
+      color: rgba(255,255,255,0.7);
+      transition: all 0.25s ease;
+    }
+    .projects-grid__arrow-icon {
+      display: inline-block;
+      font-size: 1rem; /* 16px */
+      transition: transform 0.25s ease;
+    }
+    .projects-grid__card:hover .projects-grid__card-arrow {
+      color: #fff;
+    }
+    .projects-grid__card:hover .projects-grid__arrow-icon {
+      transform: translateX(4px);
+    }
+
+    /* ---- Filter hide/show ---- */
+    .projects-grid__card[data-hidden="true"],
+    .projects-featured__card[data-hidden="true"] {
+      display: none;
+    }
+
+    /* ========== Footer ========== */
+    .footer {
+      border-top: 1px solid var(--light-gray);
+      padding: 3rem var(--side-padding);
+    }
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .footer-col h4 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--medium-gray);
+      margin-bottom: 0.75rem;
+    }
+    .footer-col p, .footer-col a {
+      font-size: 0.875rem;
+      color: var(--dark-gray);
+      line-height: 1.8;
+      display: block;
+    }
+    .footer-col a:hover { color: var(--red); }
+    .footer-bottom {
+      max-width: var(--max-width);
+      margin: 2rem auto 0;
+      padding: 1.5rem var(--side-padding) 0;
+      border-top: 1px solid var(--light-gray);
+      font-size: 0.8125rem;
+      color: var(--medium-gray);
+      text-align: center;
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 900px) {
+      .projects-featured__grid { grid-template-columns: 1fr; }
+      .projects-featured__card { min-height: 300px; }
+      .projects-all__grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-header h1 { font-size: 2rem; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-contact { display: none; }
+      .menu-toggle { display: block; }
+      .projects-all__grid { grid-template-columns: 1fr; }
+      .projects-header { padding: 3rem 0 1.5rem; }
+      .projects-page { padding: 0 1.25rem; }
+      .header-inner { padding: 0 1.25rem; }
+      .footer { padding: 2rem 1.25rem; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="https://serokell.io/" class="logo">Serokell<span>.</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/projects" class="active">Projects</a></li>
+          <li><a href="https://serokell.io/blog">Blog</a></li>
+          <li><a href="https://serokell.io/labs">Labs</a></li>
+          <li><a href="https://serokell.io/academy">Courses</a></li>
+          <li><a href="https://serokell.io/careers">Careers</a></li>
+          <li><a href="https://serokell.io/team">Team</a></li>
+        </ul>
+      </nav>
+      <a href="https://serokell.io/contacts" class="nav-contact">Contact us →</a>
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Page content ===== -->
+  <main class="projects-page">
+
+    <!-- Page Header -->
+    <section class="projects-header">
+      <h1>Case studies</h1>
+      <p>We help businesses build reliable, high-performance software. Here's a look at some of the projects we've delivered.</p>
+    </section>
+
+    <!-- Filters -->
+    <div class="projects-filters">
+      <button class="projects-filters__btn projects-filters__btn--active" data-filter="all">All <span class="projects-filters__count">16</span></button>
+      <button class="projects-filters__btn" data-filter="blockchain">Blockchain <span class="projects-filters__count">10</span></button>
+      <button class="projects-filters__btn" data-filter="ai">AI / ML <span class="projects-filters__count">2</span></button>
+      <button class="projects-filters__btn" data-filter="devtools">Developer Tools <span class="projects-filters__count">2</span></button>
+      <button class="projects-filters__btn" data-filter="other">Other <span class="projects-filters__count">1</span></button>
+    </div>
+
+    <!-- Featured Projects -->
+    <section class="projects-featured" id="projects-featured">
+      <div class="projects-featured__label">Featured projects</div>
+      <div class="projects-featured__grid">
+
+        <a href="https://serokell.io/project-ton-blockchain" class="projects-featured__card" data-category="blockchain">
+          <div class="projects-featured__card-bg" style="background-image: url('https://serokell.io/static/images/projects/ton.jpg')"></div>
+          <div class="projects-featured__card-overlay"></div>
+          <div class="projects-featured__card-content">
+            <span class="projects-featured__tag">Blockchain</span>
+            <h3>The Open Network (TON)</h3>
+            <p class="projects-featured__desc">Smart contract development for TON — asynchronous payment channel and multi-signature wallet.</p>
+            <div class="projects-featured__tech-tags">
+              <span class="projects-featured__tech-tag">FunC</span>
+              <span class="projects-featured__tech-tag">Fift</span>
+              <span class="projects-featured__tech-tag">Nix</span>
+            </div>
+            <div class="projects-featured__metric">
+              <span class="projects-featured__metric-value">1st</span>
+              <span class="projects-featured__metric-label">place among ~70 competing teams</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-cardanosl" class="projects-featured__card" data-category="blockchain">
+          <div class="projects-featured__card-bg" style="background-image: url('https://serokell.io/static/images/projects/iohk.jpg')"></div>
+          <div class="projects-featured__card-overlay"></div>
+          <div class="projects-featured__card-content">
+            <span class="projects-featured__tag">Blockchain</span>
+            <h3>Cardano SL</h3>
+            <p class="projects-featured__desc">Core Settlement Layer — the foundational component enabling all Cardano platform features.</p>
+            <div class="projects-featured__tech-tags">
+              <span class="projects-featured__tech-tag">Haskell</span>
+              <span class="projects-featured__tech-tag">Ouroboros</span>
+            </div>
+            <div class="projects-featured__metric">
+              <span class="projects-featured__metric-value">#7</span>
+              <span class="projects-featured__metric-label">top cryptocurrency at launch · $311M market cap</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-tezos" class="projects-featured__card" data-category="blockchain">
+          <div class="projects-featured__card-bg" style="background-image: url('https://serokell.io/static/images/projects/tezos.jpg')"></div>
+          <div class="projects-featured__card-overlay"></div>
+          <div class="projects-featured__card-content">
+            <span class="projects-featured__tag">Blockchain</span>
+            <h3>Tezos</h3>
+            <p class="projects-featured__desc">Developer tools, smart contract languages, token standards, and voting infrastructure for the Tezos ecosystem.</p>
+            <div class="projects-featured__tech-tags">
+              <span class="projects-featured__tech-tag">Haskell</span>
+              <span class="projects-featured__tech-tag">Michelson</span>
+              <span class="projects-featured__tech-tag">Docker</span>
+            </div>
+            <div class="projects-featured__metric">
+              <span class="projects-featured__metric-value">6+</span>
+              <span class="projects-featured__metric-label">major tools and libraries delivered</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- All Projects -->
+    <section class="projects-all">
+      <div class="projects-all__label" id="projects-count">All projects · 13</div>
+      <div class="projects-all__grid" id="projects-grid">
+
+        <a href="https://serokell.io/project-stakerdao" class="projects-grid__card" data-category="blockchain">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/dao.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">Blockchain</span><h3>StakerDAO</h3></div>
+            <p class="projects-grid__desc">A technical solution for a crypto-token platform enabling decentralized governance.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-morley" class="projects-grid__card" data-category="blockchain">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/morley.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">Blockchain</span><h3>Morley for Tezos</h3></div>
+            <p class="projects-grid__desc">Developer tools and libraries to simplify smart contract development on Tezos.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-tzip" class="projects-grid__card" data-category="blockchain">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/tzip.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">Blockchain</span><h3>TZIP</h3></div>
+            <p class="projects-grid__desc">Token standards and documentation repository for the Tezos platform.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-disciplina" class="projects-grid__card" data-category="blockchain">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/disciplina.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">Blockchain</span><h3>Disciplina</h3></div>
+            <p class="projects-grid__desc">A blockchain-based platform for verifiable academic records and educational institutions.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-ligo" class="projects-grid__card" data-category="blockchain">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/ligo.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">Blockchain</span><h3>Ligo</h3></div>
+            <p class="projects-grid__desc">Developer tooling for a high-level Tezos smart contract language.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-lorentz-indigo" class="projects-grid__card" data-category="blockchain">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/lorentz.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">Blockchain</span><h3>Lorentz &amp; Indigo</h3></div>
+            <p class="projects-grid__desc">Higher-level programming languages for Tezos that reduce manual stack management.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-ariadne" class="projects-grid__card" data-category="blockchain">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/ariadne.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">Blockchain</span><h3>Ariadne</h3></div>
+            <p class="projects-grid__desc">Multi-platform cryptocurrency wallet with a focus on usability and security.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-blockscout" class="projects-grid__card" data-category="devtools">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/poa.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">Developer Tools</span><h3>BlockScout</h3></div>
+            <p class="projects-grid__desc">Performance optimization for the first open-source blockchain explorer.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-vibe-sync" class="projects-grid__card" data-category="ai">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/vibe-sync.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">AI / ML</span><h3>VibeSync App</h3></div>
+            <p class="projects-grid__desc">ML-powered app that synchronizes users' dance videos with music in real time.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-failure-prediction" class="projects-grid__card" data-category="ai">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/sinara.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">AI / ML</span><h3>Failure Prediction</h3></div>
+            <p class="projects-grid__desc">IoT-based locomotive engine failure prediction system using machine learning.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-edna" class="projects-grid__card" data-category="devtools">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/edna.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">Developer Tools</span><h3>Edna</h3></div>
+            <p class="projects-grid__desc">Open-source data analysis tool for biotech research and genomic data.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/project-omega-media" class="projects-grid__card" data-category="other">
+          <div class="projects-grid__card-bg" style="background-image: url('https://serokell.io/static/images/projects/omega.jpg')"></div>
+          <div class="projects-grid__card-overlay"></div>
+          <div class="projects-grid__card-content">
+            <div class="projects-grid__card-title-row"><span class="projects-grid__category-tag">Fintech</span><h3>Omega Media</h3></div>
+            <p class="projects-grid__desc">Financial platform development for a&nbsp;Norwegian digital media agency.</p>
+            <span class="projects-grid__card-arrow">View project <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+        <a href="https://serokell.io/contacts" class="projects-grid__card" data-category="all" style="background: #E52E04; min-height: 200px;">
+          <div class="projects-grid__card-content" style="text-align: center; padding: 2.5rem;">
+            <h3 style="font-size: 1.375rem; margin-bottom: 0.5rem;">Let's discuss your project</h3>
+            <span class="projects-grid__card-arrow" style="color: rgba(255,255,255,0.85);">Get in touch <span class="projects-grid__arrow-icon">→</span></span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="https://serokell.io/team">Team</a>
+        <a href="https://serokell.io/careers">Careers</a>
+        <a href="https://serokell.io/blog">Blog</a>
+        <a href="https://serokell.io/contacts">Contacts</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="https://serokell.io/blockchain-development">Blockchain Development</a>
+        <a href="https://serokell.io/machine-learning-consulting">ML Consulting</a>
+        <a href="https://serokell.io/haskell-developers">Haskell Development</a>
+        <a href="https://serokell.io/rust-development">Rust Development</a>
+      </div>
+      <div class="footer-col">
+        <h4>Offices</h4>
+        <p>52 bd de Sébastopol, 75003 Paris</p>
+        <p>Pille tn. 11/1-32, 10138 Tallinn</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:hi@serokell.io">hi@serokell.io</a>
+        <a href="tel:+3726991531">(+372) 699-1531</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Serokell OÜ. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Filter logic
+    const filterBtns = document.querySelectorAll('.projects-filters__btn');
+    const featuredCards = document.querySelectorAll('.projects-featured__card');
+    const projectCards = document.querySelectorAll('.projects-grid__card');
+    const projectsCount = document.getElementById('projects-count');
+    const featuredSection = document.getElementById('projects-featured');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('projects-filters__btn--active'));
+        btn.classList.add('projects-filters__btn--active');
+
+        const filter = btn.dataset.filter;
+
+        let featuredVisible = 0;
+        featuredCards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.dataset.hidden = String(!show);
+          if (show) featuredVisible++;
+        });
+        featuredSection.style.display = featuredVisible > 0 ? '' : 'none';
+
+        let count = 0;
+        projectCards.forEach(card => {
+          const show = filter === 'all' || card.dataset.category === filter || card.dataset.category === 'all';
+          card.dataset.hidden = String(!show);
+          if (show) count++;
+        });
+
+        const categoryLabel = filter === 'all' ? 'All projects' : btn.textContent.trim().replace(/\d+$/, '').trim();
+        projectsCount.textContent = categoryLabel + ' · ' + count;
+      });
+    });
+  </script>
+
+</body>
+</html>
